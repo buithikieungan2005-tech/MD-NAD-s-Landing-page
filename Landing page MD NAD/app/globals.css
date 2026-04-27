@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* NAD NEXUS Brand Colors */
+  --background: #0A0214;
+  --foreground: #F5F0E8;
+  --gold: #D4AF37;
+  --gold-vivid: #FFD700;
+  --gold-dim: #8A6F1E;
+  --surface: #100520;
+  --surface-2: #16082A;
+  --border-gold: rgba(212, 175, 55, 0.3);
+  --border-gold-bright: rgba(255, 215, 0, 0.6);
+
+  /* Semantic tokens */
+  --card: #100520;
+  --card-foreground: #F5F0E8;
+  --popover: #100520;
+  --popover-foreground: #F5F0E8;
+  --primary: #D4AF37;
+  --primary-foreground: #0A0214;
+  --secondary: #16082A;
+  --secondary-foreground: #F5F0E8;
+  --muted: #1A0C30;
+  --muted-foreground: rgba(245, 240, 232, 0.5);
+  --accent: #FFD700;
+  --accent-foreground: #0A0214;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: rgba(212, 175, 55, 0.2);
+  --input: #16082A;
+  --ring: #D4AF37;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-cinzel), 'Cinzel', serif;
+  --font-serif: var(--font-eb-garamond), 'EB Garamond', serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-vivid: var(--gold-vivid);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    cursor: none;
+  }
+}
+
+/* Gold glow keyframes */
+@keyframes gold-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(212, 175, 55, 0.4), 0 0 20px rgba(212, 175, 55, 0.2); }
+  50% { box-shadow: 0 0 16px rgba(255, 215, 0, 0.7), 0 0 40px rgba(255, 215, 0, 0.3); }
+}
+
+@keyframes line-pulse {
+  0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 3px #D4AF37); }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px #FFD700) drop-shadow(0 0 16px #FFD700); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+@keyframes scroll-needle {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.4; }
+}
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-right 40s linear infinite;
+}
+.animate-marquee-slow {
+  animation: marquee-left 55s linear infinite;
+}
+
+.gold-glow {
+  animation: gold-pulse 3s ease-in-out infinite;
+}
+
+.gold-text {
+  color: #D4AF37;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.6), 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.gold-border {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.15), inset 0 0 10px rgba(212, 175, 55, 0.05);
+}
+
+.chinese-pattern-bg {
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 60%),
+    radial-gradient(circle at 80% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 60%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0214;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 2px;
+}
